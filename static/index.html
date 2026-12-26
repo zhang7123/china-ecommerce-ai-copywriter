@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>掌柜文案工坊 · 商品内容助手</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2b24;
+      --muted: #69766d;
+      --line: #e4e9e1;
+      --green: #245c45;
+      --lime: #d7ed9f;
+      --paper: #fff;
+      --bg: #f6f7f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    header {
+      max-width: 1160px;
+      margin: auto;
+      padding: 22px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 750; }
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      background: var(--green); color: var(--lime);
+      font-size: 19px;
+    }
+    .status { color: var(--muted); font-size: 13px; }
+    .status::before {
+      content: ""; display: inline-block; width: 8px; height: 8px;
+      background: #61a879; border-radius: 50%; margin-right: 8px;
+    }
+    main { max-width: 1160px; margin: 22px auto 70px; padding: 0 28px; }
+    .intro { max-width: 680px; margin: 0 0 28px; }
+    .eyebrow {
+      display: inline-flex; gap: 8px; align-items: center;
+      color: var(--green); font-size: 12px; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    h1 { margin: 10px 0 8px; font-size: clamp(32px, 4vw, 46px); line-height: 1.18; letter-spacing: -.04em; }
+    .intro p { color: var(--muted); margin: 0; }
+    .workspace { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 20px; }
+    .card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+      box-shadow: 0 8px 26px rgb(26 49 34 / 4%);
+    }
+    .form-card { padding: 25px; }
+    .result-card { padding: 25px; min-height: 510px; display: flex; flex-direction: column; }
+    .card-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    h2 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
+    .step { color: #849087; font-size: 12px; }
+    label { display: block; margin: 16px 0 7px; color: #3c4a40; font-size: 13px; font-weight: 650; }
+    input, textarea, select {
+      width: 100%; border: 1px solid #dfe5dc; border-radius: 10px; outline: 0;
+      background: #fff; padding: 11px 12px; color: var(--ink); font: inherit;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus, textarea:focus, select:focus { border-color: #77a88a; box-shadow: 0 0 0 3px #e8f2e9; }
+    textarea { min-height: 88px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hint { margin: 6px 0 0; color: #879188; font-size: 12px; }
+    button {
+      border: 0; border-radius: 10px; padding: 12px 16px; font: inherit;
+      font-weight: 700; cursor: pointer; transition: transform .12s, opacity .12s;
+    }
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: .6; cursor: wait; }
+    .primary { width: 100%; margin-top: 21px; background: var(--green); color: white; }
+    .copy { background: #edf3eb; color: var(--green); padding: 8px 12px; font-size: 13px; }
+    .output {
+      flex: 1; min-height: 340px; border: 1px solid var(--line); border-radius: 12px;
+      padding: 18px; background: #fcfdfb; white-space: pre-wrap; overflow-wrap: anywhere;
+      color: #3e4b42; font-size: 14px;
+    }
+    .placeholder { display: grid; place-items: center; text-align: center; color: #8a958c; }
+    .placeholder strong { display: block; margin-bottom: 5px; color: #647269; font-size: 15px; }
+    .notice { margin-top: 13px; color: #7d887f; font-size: 12px; }
+    footer { max-width: 1160px; margin: -42px auto 32px; padding: 0 28px; color: #89938b; font-size: 12px; }
+    @media (max-width: 760px) {
+      header { padding: 16px 18px; }
+      main { margin-top: 16px; padding: 0 18px; }
+      .workspace { grid-template-columns: 1fr; }
+      .form-card, .result-card { padding: 20px; }
+      .result-card { min-height: 420px; }
+      footer { padding: 0 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="mark">掌</span><span>掌柜文案工坊</span></div>
+    <span class="status" id="status">正在检查服务</span>
+  </header>
+  <main>
+    <section class="intro">
+      <span class="eyebrow">小店内容工具 · MVP</span>
+      <h1>好商品，值得<br>被好好介绍。</h1>
+      <p>把真实卖点变成清晰的商品介绍。先生成、再核对、最后由你决定是否发布。</p>
+    </section>
+    <section class="workspace">
+      <form class="card form-card" id="generator">
+        <div class="card-heading"><h2>描述你的商品</h2><span class="step">01 / 输入信息</span></div>
+        <label for="product">商品或服务名称 <span aria-hidden="true">*</span></label>
+        <input id="product" name="product" maxlength="160" placeholder="例如：手冲咖啡入门礼盒" required>
+        <label for="benefits">已经核实的卖点</label>
+        <textarea id="benefits" name="benefits" maxlength="1200" placeholder="例如：云南中度烘焙豆、含滤杯和滤纸、适合新手"></textarea>
+        <p class="hint">只填写可以证实的信息；不要写客户隐私或未核实功效。</p>
+        <label for="audience">目标顾客</label>
+        <input id="audience" name="audience" maxlength="160" placeholder="例如：刚开始在家做手冲的人">
+        <div class="row">
+          <div>
+            <label for="platform">发布渠道</label>
+            <select id="platform" name="platform">
+              <option>通用</option><option>淘宝 / 天猫</option><option>抖音</option>
+              <option>小红书</option><option>微信社群</option>
+            </select>
+          </div>
+          <div>
+            <label for="tone">表达语气</label>
+            <select id="tone" name="tone">
+              <option>真诚自然</option><option>简洁专业</option><option>轻松活泼</option><option>温暖亲切</option>
+            </select>
+          </div>
+        </div>
+        <button class="primary" id="submit" type="submit">生成商品文案 <span aria-hidden="true">→</span></button>
+      </form>
+      <section class="card result-card" aria-live="polite">
+        <div class="card-heading">
+          <h2>文案草稿</h2>
+          <button class="copy" id="copy" type="button" disabled>复制文案</button>
+        </div>
+        <div class="output placeholder" id="output"><div><strong>你的草稿会显示在这里</strong>填写商品信息，生成第一版文案</div></div>
+        <p class="notice">AI 内容可能出错。发布前请核验商品参数、价格、资质和宣传表述。</p>
+      </section>
+    </section>
+  </main>
+  <footer>掌柜文案工坊是内容辅助工具，不代替经营者审核，也不会自动发布内容。</footer>
+  <script>
+    const form = document.querySelector("#generator");
+    const output = document.querySelector("#output");
+    const submit = document.querySelector("#submit");
+    const copy = document.querySelector("#copy");
+    const status = document.querySelector("#status");
+
+    fetch("/api/health")
+      .then(response => response.json())
+      .then(data => { status.textContent = data.mode === "model" ? "模型已连接" : "演示模式"; })
+      .catch(() => { status.textContent = "服务暂不可用"; });
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      submit.disabled = true;
+      submit.textContent = "正在整理卖点…";
+      output.classList.remove("placeholder");
+      output.textContent = "正在生成，请稍候…";
+      copy.disabled = true;
+      try {
+        const data = Object.fromEntries(new FormData(form).entries());
+        const response = await fetch("/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "生成失败，请稍后重试");
+        output.textContent = result.content;
+        if (result.mode === "demo") status.textContent = "演示模式 · 接入模型后可生成 AI 内容";
+        copy.disabled = false;
+      } catch (error) {
+        output.textContent = error.message || "服务暂不可用，请检查服务状态";
+      } finally {
+        submit.disabled = false;
+        submit.innerHTML = '生成商品文案 <span aria-hidden="true">→</span>';
+      }
+    });
+
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(output.textContent);
+        copy.textContent = "已复制";
+        setTimeout(() => { copy.textContent = "复制文案"; }, 1400);
+      } catch {
+        copy.textContent = "复制失败";
+        setTimeout(() => { copy.textContent = "复制文案"; }, 1400);
+      }
+    });
+  </script>
+</body>
+</html>
